@@ -1,0 +1,1 @@
+anti-hall by Mohammed Talas ([@talas9](https://github.com/talas9)) · [Repository](https://github.com/talas9/anti-hall) · [Docs site](https://talas9.github.io/anti-hall/) · [Discussions](https://github.com/talas9/anti-hall/discussions) · Contributor wiki: the repository is the source of truth; fix this wiki when they disagree.
