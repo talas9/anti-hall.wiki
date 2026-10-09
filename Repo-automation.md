@@ -7,11 +7,12 @@
 
 | Job | Workflow | Trigger | What it does |
 |---|---|---|---|
-| Triage | `community.yml` | Issue, comment and discussion events | Rules-first labels (type, area, priority, size), milestone, duplicate hint, a short brief and, for Q&A, an answer limited to allowed links |
+| Triage | `community.yml` | Issue, comment and discussion events | Rules-first labels (type, area, priority, size) from the issue form and keywords, milestone, duplicate hint, a short brief and, for Q&A, an answer limited to allowed links |
 | Moderation | `community.yml` | Same events | Spam, abuse, off-topic and low-quality patterns; hides or labels (`moderation:review`) and escalates; never closes or deletes |
 | PR check | `pr-check.yml` | PR opened or updated (`pull_request_target`, no checkout of PR code) | Size, type and risk labels, a needs-issue check, one sticky checklist comment |
 | Privacy scan | `privacy-scan.yml` | PRs, pushes to `dev` and `main`; also applied to new issue and comment text | gitleaks plus rules for home paths, emails and session ids; private names come from a repository secret, never from a file |
 | Roadmap manager | `roadmap.yml` | Board events, every 6 hours, weekly | Syncs the project board, marks issues closed by PRs merged into `dev` as Done, flags stale items, opens one issue per code-scanning, Dependabot or secret-scanning alert, and posts a weekly digest with the automation mistake rate |
+| Dependency updates | `dependabot-merge.yml` | Dependabot PRs into `dev` | Patch and minor bumps merge once every other check is green; a major bump gets `review:major-bump` and one comment, never a merge |
 | Stale | `stale.yml` | Daily | Labels inactive items; exempts `priority:P0` and `P1`; never closes |
 
 ## Model chain
@@ -24,7 +25,7 @@ Claude (primary token) → Claude (secondary token) → Copilot CLI → rules on
 
 | Job | Claude alias | Copilot model |
 |---|---|---|
-| moderate | haiku | haiku-class |
+| moderate, explain | haiku | haiku-class |
 | brief, qa-answer, pr-summary, docs-inspector, digest | sonnet | sonnet-class |
 | default | opus | opus-class |
 
