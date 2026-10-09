@@ -4,12 +4,16 @@ anti-hall makes Claude Code and Codex *verify before they claim*, with guardrail
 
 **Using anti-hall?** You want the docs site instead: https://talas9.github.io/anti-hall/ (or the [guide](https://github.com/talas9/anti-hall/blob/main/docs/GUIDE.md) in the repository). For help, ask in [Q&A](https://github.com/talas9/anti-hall/discussions/categories/q-a).
 
+> [!NOTE]
+> Contributors open pull requests against `dev`; `main` changes only through the release pull request from `dev`.
+
 ## What is here
 
 | Page | Read it when you want to know |
 |---|---|
 | [[Architecture]] | How a hook event travels from Claude Code or Codex through the thin trigger to the Rust engine, and what the Node fallback does |
 | [[Engine internals]] | How the engine loads its config from the plugin, the no-hardcoding rule and its tests, the script sandbox, goldens and replay |
+| [[Repo automation]] | Triage, moderation, PR check, privacy scan and the roadmap manager; the model chain |
 | [[DevSwarm]] | The DevSwarm integration: mesh, roster, supervisor and ingest |
 | [[Development workflow]] | Branches, testing, dogfooding, and how a change gets from your editor to `dev` |
 | [[Release runbook]] | A one-screen map of the plugin and engine release procedures |

@@ -2,6 +2,9 @@
 
 How a change gets from an idea to `dev`, and from `dev` to users. The authoritative rules are in [CONTRIBUTING.md](https://github.com/talas9/anti-hall/blob/dev/CONTRIBUTING.md), [RELEASING.md](https://github.com/talas9/anti-hall/blob/dev/RELEASING.md) and [docs/DEVELOPMENT.md](https://github.com/talas9/anti-hall/blob/engine-proto/docs/DEVELOPMENT.md); this page connects them.
 
+> [!TIP]
+> Mention the issue in the PR body (`Closes #42`): the roadmap manager marks it Done when the PR merges into `dev`.
+
 ## 1. Start from an issue
 
 Every piece of work has an issue. Bugs and accepted features go through the [issue forms](https://github.com/talas9/anti-hall/issues/new/choose), which ask for priority, area and a size estimate. A workflow turns the answers into `priority:*`, `size:*` and `area:*` labels and adds `status:triage`; the maintainer moves it to `status:accepted`, `status:in-progress` or `status:blocked`. Proposals that still need discussion start in [Discussions → Ideas](https://github.com/talas9/anti-hall/discussions/categories/ideas) and become issues once agreed.
@@ -47,7 +50,17 @@ Before an engine release the whole dispatcher is also **replayed** against the N
 
 Tests never touch the real home directory: anything that spawns a hook or script runs with `HOME` and `USERPROFILE` pointed at a temp dir, and hygiene tests enforce it.
 
-**A green local run is not a green CI run.** Pushes to `dev` run no CI; CI runs on pull requests to `main` (a reduced matrix) and on `rc-v*` tags (the full ubuntu and macOS × Node 22/24 matrix). Check the Actions result before calling a release done.
+> [!WARNING]
+> A green local run is not a green CI run. Pushes to `dev` run no CI. Check the Actions result before calling a release done.
+
+| When | CI that runs |
+|---|---|
+| Pull requests | Lean: Node 24, 2 Linux shards and 2 macOS shards |
+| `rc-v*` and `v*` tags, pushes to `main`, weekly (Monday) | Full matrix: Linux and macOS, Node 22 and 24, sharded |
+| Nightly (`nightly.yml`) | Gated parity suites and timing benchmarks; one "Nightly test failure" issue on red |
+| PR to `main` touching docs | Strict docs build (`pages.yml`) |
+
+Automation around issues and PRs is described in [[Repo automation]].
 
 ## 5. Commit and open the pull request
 

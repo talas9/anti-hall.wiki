@@ -11,6 +11,15 @@ There are two implementations of those answers:
 
 This page describes the engine layout on `engine-proto`, because that is where new capability goes (see "Zero new Node" in the [[Decision log]]). Source of truth: [docs/AH-ENGINE.md](https://github.com/talas9/anti-hall/blob/engine-proto/docs/AH-ENGINE.md), [ah-engine/README.md](https://github.com/talas9/anti-hall/blob/engine-proto/ah-engine/README.md), [ah-engine/DECISIONS.md](https://github.com/talas9/anti-hall/blob/engine-proto/ah-engine/DECISIONS.md).
 
+> [!NOTE]
+> **Live vs fallback.** The engine answers only what it can prove identical to the Node hook. Everything else, and every case where the engine is missing, slow, busy or broken, runs the Node hooks. A guard is never weaker on the engine.
+
+| Situation | Decides | Notes |
+|---|---|---|
+| Engine up, check ported and proven | Engine | In-memory answer within a hard time budget |
+| Engine up, check defers (exit 75) | Node hook | Same verdict as before |
+| No engine, timeout, crash or open breaker | Node hook | Silent allow only if the Node hook is also unavailable |
+
 ## The three layers
 
 ```

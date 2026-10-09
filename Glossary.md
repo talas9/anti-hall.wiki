@@ -49,3 +49,9 @@ Terms used across the code, the docs and this wiki. The operator guide, the [`sy
 | **dogfooding** | Running anti-hall while developing it and treating every message it produces as test output | [[Development workflow]] |
 | **`dev` / `main` / `engine-proto`** | The working branch, the released branch users install from, and the engine integration branch | [[Development workflow]] |
 | **rc tag** | `rc-vX.Y.Z`: a release-candidate tag that runs the full CI matrix | [[Release runbook]] |
+| **rules-first** | Repo automation decides with plain rules; a model is optional and only adds research, wording or an escalation | [[Repo automation]] |
+| **model chain** | Claude primary, Claude secondary, Copilot, then rules only; per-job models come from `.github/moderation/config.json` | [[Repo automation]] |
+| **lean PR CI** | The reduced pull-request test matrix (Node 24); the full matrix runs on tags, `main` and weekly | [[Development workflow]] |
+| **rc tag** | `rc-vX.Y.Z[.N]`: a release candidate tag that runs the full CI matrix | [[Release runbook]] |
+| **immutable tag** | A `v*` or `ah-engine-v*` tag that a ruleset forbids moving or deleting | [[Release runbook]] |
+| **roadmap manager** | The `roadmap.yml` job that syncs the project board and posts the weekly digest | [[Repo automation]] |

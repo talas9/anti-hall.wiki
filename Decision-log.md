@@ -43,6 +43,17 @@ To add a decision, use [[Template: Decision]]. Rows are never deleted; a decisio
 | 2026-10-09 | Doctor repairs move stores aside instead of deleting them, and preview before `--apply` | Same rule, applied to repairs | commit `ae862ccf` |
 | before 2026-10 | No AI credit lines in commits, pull requests or releases; `git-guard` enforces it | Project policy | [CONTRIBUTING.md](https://github.com/talas9/anti-hall/blob/dev/CONTRIBUTING.md#commits-and-pull-requests) |
 
+## Repo automation, CI and docs (2026-10-10)
+
+| Date | Decision | Why | Source |
+|---|---|---|---|
+| 2026-10-10 | Repo automation is rules-first; a model only adds research, wording or an escalation, and nothing closes or deletes | Predictable, cheap, and consistent with the no-delete rule | `.github/moderation/config.json`; [[Repo automation]] |
+| 2026-10-10 | Model chain: Claude primary, Claude secondary, Copilot, then rules only; models set per job by alias | Survives a token limit or outage without pinning a version | `.github/workflows/ai-model.yml` |
+| 2026-10-10 | The Copilot CLI is pinned through a lockfile | Supply-chain integrity for a tool that runs in CI | commit `1980e0af` |
+| 2026-10-10 | Pull-request CI is lean (Node 24); the full matrix runs on tags, `main` and weekly; parity and benchmark suites run nightly | Faster PRs, flaky timing tests kept out of the PR gate, macOS runner cap respected | `.github/workflows/test.yml`, `nightly.yml` |
+| 2026-10-10 | The roadmap manager marks issues named by PRs merged into `dev` as Done, and opens one issue per security alert | The board stays truthful without manual moves; alerts get an owner | commits `b6dd7746`, `1980e0af` |
+| 2026-10-10 | Docs site: dark-first slate theme with one accent, no JavaScript, no extra dependencies; contributor detail lives in this wiki | Tasteful and fast; the user site stays user-focused | docs PR for issue #90 |
+
 ## Platforms and ports
 
 | Date | Decision | Why | Source |
