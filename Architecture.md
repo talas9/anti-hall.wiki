@@ -2,17 +2,17 @@
 
 anti-hall is a plugin for Claude Code with a port for Codex. It hooks into the host's lifecycle events (session start, each prompt, each tool call, stop, …) and answers with a block, an advisory text, or nothing.
 
-There are two implementations of those answers:
+anti-hall is a Rust engine at its core: `ah-engine` answers every hook, running the plugin's own rules (logic in plugin JavaScript, settings and texts in plugin TOML). The Node hooks in `plugins/anti-hall/hooks/*.js` are a temporary compatibility fallback during the migration; v1.0 removes them, after which the engine is the only runtime.
 
 | | Where | Status |
 |---|---|---|
-| **Node hooks** | `plugins/anti-hall/hooks/*.js` (pure Node built-ins, no dependencies) | What `main` and `dev` ship today: `hooks.json` on `dev` registers each Node hook directly (11 events, 70 commands) |
-| **ah-engine** | `ah-engine/` (Rust) plus its config and logic under `plugins/anti-hall/engine/` | Developed on the `engine-proto` integration branch. There, `hooks.json` registers one thin trigger per event, and the Node hooks become the fallback |
+| **ah-engine** (core) | `ah-engine/` (Rust) plus its config and logic under `plugins/anti-hall/engine/` | `hooks.json` registers one thin trigger per event, and the engine decides |
+| **Node hooks** (temporary fallback) | `plugins/anti-hall/hooks/*.js` | Answer only what the engine cannot yet; removed in v1.0 |
 
-This page describes the engine layout on `engine-proto`, because that is where new capability goes (see "Zero new Node" in the [[Decision log]]). Source of truth: [docs/AH-ENGINE.md](https://github.com/talas9/anti-hall/blob/engine-proto/docs/AH-ENGINE.md), [ah-engine/README.md](https://github.com/talas9/anti-hall/blob/engine-proto/ah-engine/README.md), [ah-engine/DECISIONS.md](https://github.com/talas9/anti-hall/blob/engine-proto/ah-engine/DECISIONS.md).
+This page describes the engine layout, because that is where new capability goes (see "Zero new Node" in the [[Decision log]]). Source of truth: [docs/AH-ENGINE.md](https://github.com/talas9/anti-hall/blob/engine-proto/docs/AH-ENGINE.md), [ah-engine/README.md](https://github.com/talas9/anti-hall/blob/engine-proto/ah-engine/README.md), [ah-engine/DECISIONS.md](https://github.com/talas9/anti-hall/blob/engine-proto/ah-engine/DECISIONS.md).
 
 > [!NOTE]
-> **Live vs fallback.** The engine answers only what it can prove identical to the Node hook. Everything else, and every case where the engine is missing, slow, busy or broken, runs the Node hooks. A guard is never weaker on the engine.
+> **Engine and temporary fallback.** During the migration the engine answers what it can prove identical to the Node hook; the rest, and every case where the engine is missing, slow, busy or broken, goes to the temporary Node fallback, which v1.0 removes. A guard is never weaker on the engine.
 
 | Situation | Decides | Notes |
 |---|---|---|

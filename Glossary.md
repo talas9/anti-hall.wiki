@@ -29,7 +29,7 @@ Terms used across the code, the docs and this wiki. The operator guide, the [`sy
 | **thin trigger** | `hooks/ah-hook.sh`: the one generated hook command per event that hands the call to the engine, or to the Node hooks | [[Architecture]] |
 | **dispatch table** | `engine/defaults/dispatch.toml`: which checks and Node hooks answer each event; `hooks.json` is generated from it | [[Architecture]] |
 | **defer (exit 75)** | The engine's answer when it cannot decide exactly; the Node hook then decides | [[Architecture]] |
-| **Node fallback** | The Node hooks run in place of the engine when it is missing, defers, times out or crashes | [[Architecture]] |
+| **Node fallback** | A temporary compatibility fallback: the Node hooks run in place of the engine when it is missing, defers, times out or crashes; removed in v1.0 | [[Architecture]] |
 | **defaults.pristine** | A read-only, byte-identical copy of the engine's shipped defaults, used for failover and self-heal | [[Engine internals]] |
 | **no-hardcoding rule** | Nothing tunable lives in engine source or the binary; it lives in plugin config files. Enforced by tests | [[Engine internals]] |
 | **scripted check** | A check whose decision is plugin JavaScript (`engine/logic/<check>.js`) run in the engine's QuickJS sandbox | [[Engine internals]] |

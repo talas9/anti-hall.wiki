@@ -1,6 +1,6 @@
 # anti-hall contributor wiki
 
-anti-hall makes Claude Code and Codex *verify before they claim*, with guardrail hooks and workflow skills. This wiki is for **people who work on anti-hall**: how it is built, why it is built that way, and how changes reach users.
+anti-hall makes Claude Code and Codex *verify before they claim*, with guardrail hooks and workflow skills, all answered by a Rust engine at its core. This wiki is for **people who work on anti-hall**: how it is built, why it is built that way, and how changes reach users.
 
 **Using anti-hall?** You want the docs site instead: https://talas9.github.io/anti-hall/ (or the [guide](https://github.com/talas9/anti-hall/blob/main/docs/GUIDE.md) in the repository). For help, ask in [Q&A](https://github.com/talas9/anti-hall/discussions/categories/q-a).
 
@@ -11,7 +11,7 @@ anti-hall makes Claude Code and Codex *verify before they claim*, with guardrail
 
 | Page | Read it when you want to know |
 |---|---|
-| [[Architecture]] | How a hook event travels from Claude Code or Codex through the thin trigger to the Rust engine, and what the Node fallback does |
+| [[Architecture]] | How a hook event travels from Claude Code or Codex through the thin trigger to the Rust engine (the core), and what the temporary Node fallback does |
 | [[Engine internals]] | How the engine loads its config from the plugin, the no-hardcoding rule and its tests, the script sandbox, goldens and replay |
 | [[Repo automation]] | Triage, moderation, PR check, privacy scan and the roadmap manager; the model chain |
 | [[DevSwarm]] | The DevSwarm integration: mesh, roster, supervisor and ingest |
